@@ -67,11 +67,11 @@ npx hardhat test
 ## 🧪 Running Tests
 
 ```bash
-# Run all tests with gas reporting
-GAS_REPORT=true npx hardhat test
+# Run all tests with gas statistics
+npx hardhat test --gas-stats
 
 # Run a single test file
-npx hardhat test test/Token.js
+npx hardhat test test/Interactions.js
 
 # Start a local Hardhat node
 npx hardhat node
@@ -80,9 +80,9 @@ npx hardhat node
 ## 🛠 Tech Stack
 
 - **Solidity** `^0.8` — EVM smart contract language
-- **Hardhat** — development environment, testing framework, local EVM node
-- **ethers.js** — JavaScript library for contract interaction in tests
-- **Node.js** — runtime for scripts and tests
+- **Hardhat 3** — development environment, testing framework, local EVM node (tests are ES modules)
+- **ethers.js v6** — JavaScript library for contract interaction in tests
+- **Node.js** 22.10 or later — runtime for scripts and tests
 
 ## 🔗 Live Reference
 

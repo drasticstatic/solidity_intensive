@@ -1,5 +1,10 @@
-const { expect } = require('chai');
-const { ethers } = require('hardhat');
+import { expect } from 'chai';
+import { network } from 'hardhat';
+
+const { ethers } = await network.create();
+
+// Hardhat 3 runs tests as ES modules, which are strict: declare what the examples assign
+let contract
 
 describe('Types', () => {
   beforeEach(async () => {
