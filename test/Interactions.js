@@ -1,8 +1,13 @@
-const { expect } = require('chai');
-const { ethers } = require('hardhat');
+import { expect } from 'chai';
+import { network } from 'hardhat';
+
+const { ethers } = await network.create();
+
+// Hardhat 3 runs tests as ES modules, which are strict: declare what the examples assign
+let accounts, owner
 
 const tokens = (n) => {
-  return ethers.utils.parseUnits(n.toString(), 'ether')
+  return ethers.parseUnits(n.toString(), 'ether')
 }
 
 const ether = tokens
@@ -16,7 +21,7 @@ describe('Interactions', () => {
       let secretVault = await SecretVault.deploy('Secret')
 
       const Contract = await ethers.getContractFactory('Interactions1')
-      let contract = await Contract.deploy(secretVault.address)
+      let contract = await Contract.deploy(secretVault.target)
 
       expect(await contract.getSecret()).to.equal('Secret')
       await contract.setSecret('New Secret')
@@ -38,11 +43,11 @@ describe('Interactions', () => {
       owner = accounts[0]
 
       // Approve tokens
-      await token.approve(contract.address, tokens(1000000))
+      await token.approve(contract.target, tokens(1000000))
       // Deposit
-      await contract.deposit(token.address, tokens(1000000))
+      await contract.deposit(token.target, tokens(1000000))
 
-      expect(await token.balanceOf(contract.address)).to.equal(tokens(1000000))
+      expect(await token.balanceOf(contract.target)).to.equal(tokens(1000000))
     })
   })
 })

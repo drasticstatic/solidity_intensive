@@ -1,9 +1,14 @@
-const { expect } = require('chai');
-const { ethers } = require('hardhat');
-const { time } = require('@nomicfoundation/hardhat-network-helpers');
+import { expect } from 'chai';
+import { network } from 'hardhat';
+
+const { ethers, networkHelpers } = await network.create();
+const { time } = networkHelpers;
+
+// Hardhat 3 runs tests as ES modules, which are strict: declare what the examples assign
+let contract
 
 const tokens = (n) => {
-  return ethers.utils.parseUnits(n.toString(), 'ether')
+  return ethers.parseUnits(n.toString(), 'ether')
 }
 
 const ether = tokens
@@ -28,24 +33,24 @@ describe('Time Examples', () => {
       contract = await Contract.deploy(depositStartTime, withdrawStartTime)
 
       // Try to deposit
-      await expect(contract.deposit({ value: ether(1) })).to.be.reverted
+      await expect(contract.deposit({ value: ether(1) })).to.be.revert(ethers)
 
       // Advance time past deposit start time + 1 second
       await time.increaseTo(depositStartTime + 1);
 
       // Desposit
       await contract.deposit({ value: ether(1) })
-      expect(await ethers.provider.getBalance(contract.address)).to.equal(ether(1))
+      expect(await ethers.provider.getBalance(contract.target)).to.equal(ether(1))
 
       // Try to withrwaw
-      await expect(contract.withdraw()).to.be.reverted
+      await expect(contract.withdraw()).to.be.revert(ethers)
 
       // Advance time past withdraw start time + 1 second
       await time.increaseTo(withdrawStartTime + 1);
 
       // Desposit
       await contract.withdraw()
-      expect(await ethers.provider.getBalance(contract.address)).to.equal(ether(0))
+      expect(await ethers.provider.getBalance(contract.target)).to.equal(ether(0))
 
     })
   })

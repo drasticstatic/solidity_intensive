@@ -1,8 +1,10 @@
-const { expect } = require('chai');
-const { ethers } = require('hardhat');
+import { expect } from 'chai';
+import { network } from 'hardhat';
+
+const { ethers } = await network.create();
 
 const tokens = (n) => {
-  return ethers.utils.parseUnits(n.toString(), 'ether')
+  return ethers.parseUnits(n.toString(), 'ether')
 }
 
 const ether = tokens
@@ -44,7 +46,7 @@ describe('Variables', () => {
 
     it('does not expose a "#name()" function', async () => {
       // TODO: uncomment this out to see failure
-      // expect(await contract.name()).to.be.reverted
+      // expect(await contract.name()).to.be.revert(ethers)
     })
   })
 
@@ -76,7 +78,7 @@ describe('Variables', () => {
     })
 
     it('demonstrates "this" global variable', async () => {
-      expect(await contract.contractAddress()).to.equal(contract.address)
+      expect(await contract.contractAddress()).to.equal(contract.target)
     })
 
     it('demonstrates "msg" & "tx" global variables', async () => {

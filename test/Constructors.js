@@ -1,8 +1,10 @@
-const { expect } = require('chai');
-const { ethers } = require('hardhat');
+import { expect } from 'chai';
+import { network } from 'hardhat';
+
+const { ethers } = await network.create();
 
 const tokens = (n) => {
-  return ethers.utils.parseUnits(n.toString(), 'ether')
+  return ethers.parseUnits(n.toString(), 'ether')
 }
 
 const ether = tokens
@@ -37,8 +39,8 @@ describe('Constructors', () => {
     it('has a payable constructor', async () => {
       const Contract = await ethers.getContractFactory('Constructors4')
       let contract = await Contract.deploy({ value: ether(1) })
-      let balance = await ethers.provider.getBalance(contract.address)
-      expect(ethers.utils.formatEther(balance)).to.equal('1.0')
+      let balance = await ethers.provider.getBalance(contract.target)
+      expect(ethers.formatEther(balance)).to.equal('1.0')
     })
   })
 

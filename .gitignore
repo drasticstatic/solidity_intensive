@@ -4,6 +4,8 @@ coverage
 coverage.json
 typechain
 typechain-types
+# Hardhat 3 typechain output
+types/ethers-contracts
 
 #Hardhat files
 cache

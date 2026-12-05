@@ -1,8 +1,10 @@
-const { expect } = require('chai');
-const { ethers } = require('hardhat');
+import { expect } from 'chai';
+import { network } from 'hardhat';
+
+const { ethers } = await network.create();
 
 const tokens = (n) => {
-  return ethers.utils.parseUnits(n.toString(), 'ether')
+  return ethers.parseUnits(n.toString(), 'ether')
 }
 
 const ether = tokens
@@ -160,13 +162,14 @@ describe('Functions', () => {
     it('only lets the owner call the function with a custom modifier', async () => {
       await contract.connect(owner).setName1('New name')
       expect(await contract.name()).to.equal('New name')
-      expect(contract.connect(account1).setName1('New name')).to.be.reverted
+      await expect(contract.connect(account1).setName1('New name')).to.be.revert(ethers)
     })
 
     it('demonstrates multiple modifiers', async () => {
-      await contract.connect(owner).setName1('New name')
+      // setName2 has two modifiers: onlyOwner and onlyOnce, so a second call reverts
+      await contract.connect(owner).setName2('New name')
       expect(await contract.name()).to.equal('New name')
-      expect(await contract.connect(owner).setName1('New name')).to.be.reverted
+      await expect(contract.connect(owner).setName2('New name')).to.be.revert(ethers)
     })
 
   })
